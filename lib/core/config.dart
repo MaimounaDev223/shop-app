@@ -9,7 +9,11 @@ class AppConfig {
   static String get serverUrl =>
       apiBaseUrl.replaceFirst(RegExp(r'/api/?$'), '');
 
-  /// Adresse publique d'une photo enregistrée par Laravel (disque public).
-  static String? imageUrl(String? path) =>
-      (path == null || path.isEmpty) ? null : '$serverUrl/storage/$path';
+  /// Une adresse complète (https://...) est utilisée telle quelle.
+  /// Sinon, c'est un fichier enregistré par Laravel sur le disque public.
+  static String? imageUrl(String? path) {
+    if (path == null || path.isEmpty) return null;
+    if (path.startsWith('http://') || path.startsWith('https://')) return path;
+    return '$serverUrl/storage/$path';
+  }
 }

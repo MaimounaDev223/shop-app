@@ -12,11 +12,11 @@ class Variant {
   final int stock;
 
   factory Variant.fromJson(Map<String, dynamic> j) => Variant(
-        id: j['id'] as int,
-        name: j['name'] as String,
-        price: (j['price'] as num).toInt(),
-        stock: (j['stock_quantity'] as num).toInt(),
-      );
+    id: j['id'] as int,
+    name: j['name'] as String,
+    price: (j['price'] as num).toInt(),
+    stock: (j['stock_quantity'] as num).toInt(),
+  );
 }
 
 class Product {
@@ -41,14 +41,16 @@ class Product {
   bool get inStock => variants.any((v) => v.stock > 0);
 
   factory Product.fromJson(Map<String, dynamic> j) => Product(
-        id: j['id'] as int,
-        name: j['name'] as String,
-        description: j['description'] as String?,
-        imagePath: j['image_path'] as String?,
-        variants: ((j['variants'] as List?) ?? [])
-            .map((v) => Variant.fromJson(Map<String, dynamic>.from(v as Map)))
-            .toList(),
-      );
+    id: j['id'] as int,
+    name: j['name'] as String,
+    description: j['description'] as String?,
+    imagePath: ((j['image_url'] as String?)?.isNotEmpty ?? false)
+        ? j['image_url'] as String
+        : j['image_path'] as String?,
+    variants: ((j['variants'] as List?) ?? [])
+        .map((v) => Variant.fromJson(Map<String, dynamic>.from(v as Map)))
+        .toList(),
+  );
 }
 
 class Category {
@@ -65,11 +67,11 @@ class Category {
   final List<Category> children;
 
   factory Category.fromJson(Map<String, dynamic> j) => Category(
-        id: j['id'] as int,
-        name: j['name'] as String,
-        slug: j['slug'] as String,
-        children: ((j['children'] as List?) ?? [])
-            .map((c) => Category.fromJson(Map<String, dynamic>.from(c as Map)))
-            .toList(),
-      );
+    id: j['id'] as int,
+    name: j['name'] as String,
+    slug: j['slug'] as String,
+    children: ((j['children'] as List?) ?? [])
+        .map((c) => Category.fromJson(Map<String, dynamic>.from(c as Map)))
+        .toList(),
+  );
 }
