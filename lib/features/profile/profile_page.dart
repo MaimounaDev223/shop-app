@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../auth/auth_controller.dart';
@@ -43,8 +44,22 @@ class ProfilePage extends ConsumerWidget {
             child: Text(phone, style: const TextStyle(color: AppColors.muted)),
           ),
         const SizedBox(height: 24),
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: ListTile(
+            leading: const Icon(Icons.receipt_long_outlined,
+                color: AppColors.primary),
+            title: const Text('Mes commandes'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/orders'),
+          ),
+        ),
+        const SizedBox(height: 12),
         const Text(
-          'Les adresses, l’historique et les paramètres arrivent à l’étape suivante.',
+          'Les paramètres arrivent à l’étape suivante.',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.muted),
         ),

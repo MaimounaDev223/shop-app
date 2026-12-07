@@ -160,18 +160,25 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 600),
               child: FilledButton(
-                onPressed: canAdd
+                                onPressed: canAdd
                     ? () {
-                        ref.read(cartProvider.notifier).add(p, selected!, qty);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('${p.name} ajouté au panier'),
-                            action: SnackBarAction(
-                              label: 'Voir',
-                              onPressed: () => context.go('/cart'),
+                        ref.read(cartProvider.notifier).add(p, selected, qty);
+                        // On garde le routeur et le messager avant de quitter l'écran.
+                        final router = GoRouter.of(context);
+                        final messenger = ScaffoldMessenger.of(context);
+                        messenger
+                          ..clearSnackBars()
+                          ..showSnackBar(
+                            SnackBar(
+                              content: Text('${p.name} ajouté au panier'),
+                              persist: false,
+                              duration: const Duration(seconds: 3),
+                              action: SnackBarAction(
+                                label: 'Voir',
+                                onPressed: () => router.go('/cart'),
+                              ),
                             ),
-                          ),
-                        );
+                          );
                       }
                     : null,
                 child: Text(canAdd ? 'Ajouter au panier' : 'Indisponible'),

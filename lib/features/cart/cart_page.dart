@@ -152,12 +152,8 @@ class CartPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 14),
-              FilledButton(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('La commande arrive à l’étape suivante.'),
-                  ),
-                ),
+                            FilledButton(
+                onPressed: () => context.push('/checkout'),
                 child: const Text('Commander'),
               ),
             ],

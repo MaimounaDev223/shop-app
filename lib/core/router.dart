@@ -10,8 +10,15 @@ import '../features/catalog/categories_page.dart';
 import '../features/catalog/product_detail_page.dart';
 import '../features/catalog/shop_page.dart';
 import '../features/home/home_page.dart';
+import '../features/orders/checkout_page.dart';
+import '../features/orders/order_detail_page.dart';
+import '../features/orders/orders_page.dart';
+import '../features/orders/payment_page.dart';
 import '../features/profile/profile_page.dart';
 import 'shell_page.dart';
+
+int _id(GoRouterState state) =>
+    int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Prévient le routeur chaque fois que l'état de connexion change.
@@ -40,9 +47,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
       GoRoute(
         path: '/product/:id',
-        builder: (_, state) => ProductDetailPage(
-          productId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-        ),
+        builder: (_, state) => ProductDetailPage(productId: _id(state)),
+      ),
+      GoRoute(path: '/checkout', builder: (_, _) => const CheckoutPage()),
+      GoRoute(
+        path: '/pay/:id',
+        builder: (_, state) => PaymentPage(orderId: _id(state)),
+      ),
+      GoRoute(path: '/orders', builder: (_, _) => const OrdersPage()),
+      GoRoute(
+        path: '/orders/:id',
+        builder: (_, state) => OrderDetailPage(orderId: _id(state)),
       ),
       ShellRoute(
         builder: (_, state, child) =>
